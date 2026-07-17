@@ -28,10 +28,6 @@ public class LoginServlet extends HttpServlet {
         if ("admin".equals(username) && "123456".equals(password)) {
             request.getSession().setAttribute("user", username);
             response.getWriter().write("登录成功");
-            return;
         }
-
-        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-        response.getWriter().write("账号或密码错误！");
     }
 }
