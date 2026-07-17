@@ -17,6 +17,23 @@ import static org.mockito.Mockito.when;
 class LoginServletTest {
 
     @Test
+    void supportsLoginFromBrowserGetRequest() throws Exception {
+        HttpServletRequest request = mock(HttpServletRequest.class);
+        HttpServletResponse response = mock(HttpServletResponse.class);
+        HttpSession session = mock(HttpSession.class);
+        StringWriter body = new StringWriter();
+        when(request.getParameter("username")).thenReturn("admin");
+        when(request.getParameter("password")).thenReturn("123456");
+        when(request.getSession()).thenReturn(session);
+        when(response.getWriter()).thenReturn(new PrintWriter(body));
+
+        new LoginServlet().doGet(request, response);
+
+        verify(session).setAttribute("user", "admin");
+        assertEquals("登录成功", body.toString());
+    }
+
+    @Test
     void createsSessionAndReturnsSuccessForValidCredentials() throws Exception {
         HttpServletRequest request = mock(HttpServletRequest.class);
         HttpServletResponse response = mock(HttpServletResponse.class);
